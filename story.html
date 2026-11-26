@@ -112,8 +112,8 @@ body.started #mute{display:flex;align-items:center;justify-content:center}
 .act{margin:70px 0 6px;max-width:520px}
 .act:first-child{margin-top:10px}
 .card{width:min(420px,90vw);margin:26px 0}
-.polaroid{padding:10px;border-radius:26px;width:100%;animation:float 7s ease-in-out infinite}
-.polaroid video{width:100%;max-height:62vh;object-fit:cover;display:block;border-radius:18px;box-shadow:0 6px 20px rgba(0,0,0,.35);background:#1a0a24}
+.polaroid{padding:10px;border-radius:26px;width:fit-content;max-width:100%;margin:0 auto;animation:float 7s ease-in-out infinite}
+.polaroid video{height:auto;max-width:100%;object-fit:cover;display:block;border-radius:18px;box-shadow:0 6px 20px rgba(0,0,0,.35);background:#1a0a24}
 @keyframes float{50%{transform:translateY(-6px)}}
 .card figcaption{margin-top:14px;font-size:clamp(17px,4.4vw,20px);line-height:1.6;padding:14px 18px;border-radius:20px;
   background:linear-gradient(135deg,rgba(255,255,255,.18),rgba(255,255,255,.06));border:1px solid rgba(255,255,255,.25);
@@ -309,7 +309,8 @@ const CONFIG = {
 /* ================================================== */
 
 const $=id=>document.getElementById(id);
-const bgm=$('bgm');bgm.src="music.mp3?v=1795691573";
+const DIMS={"sana_01": [480, 854], "sana_02": [480, 854], "sana_03": [480, 854], "sana_04": [480, 854], "sana_05": [480, 854], "sana_06": [480, 854], "sana_07": [854, 480], "sana_08": [480, 854], "sana_09": [480, 854], "sana_10": [480, 854]};
+const bgm=$('bgm');bgm.src="music.mp3?v=1795692016";
 
 let actx=null,gBgm=null;
 function initAudio(){
@@ -431,8 +432,9 @@ function buildStory(){
     h.innerHTML=`<div class="chapter">${act.kicker}</div><h2>${act.title}</h2><p>${act.intro}</p>`;box.appendChild(h);
     act.items.forEach(([file,text])=>{
       const c=document.createElement('figure');c.className='card reveal-on';
-      const src='videos/'+file;
-      c.innerHTML=`<div class="polaroid"><video muted loop playsinline preload="none" poster="${src}.jpg?v=1795691573" data-src="${src}.mp4?v=1795691573"></video></div><figcaption>${text}</figcaption>`;box.appendChild(c);
+      const src='videos/'+file;const [w,h]=DIMS[file]||[9,16];
+      const vw=`min(400px,84vw,${(70*w/h).toFixed(1)}vh)`;
+      c.innerHTML=`<div class="polaroid"><video style="aspect-ratio:${w}/${h};width:${vw}" muted loop playsinline preload="none" poster="${src}.jpg?v=1795692016" data-src="${src}.mp4?v=1795692016"></video></div><figcaption>${text}</figcaption>`;box.appendChild(c);
     });
   });
   const br=document.createElement('p');br.className='bridge reveal-on';br.textContent=CONFIG.bridge;box.appendChild(br);
